@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<!-- Main content -->
+<section class="content">
+
+  <div class="container">
+
+    <div class="content-wrapper">
+      <!-- Content Header (Page header) -->
+      <section class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-6">
+              <h1>New Project</h1>
+            </div>
+
+          </div>
+        </div><!-- /.container-fluid -->
+      </section>
+
+      <!-- Main content -->
+      <section class="content">
+
+        <form method="post">
+
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">General</h3>
+
+              <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                  <i class="fas fa-minus"></i>
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="inputName">Project Name</label>
+                <input name="inputName" type="text" class="form-control" placeholder="Project Name" required>
+
+              </div>
+              <div class="form-group">
+                <label for="inputDescription">Project Description</label>
+                <textarea id="inputDescription" name="inputDescription" class="form-control" rows="4"
+                  placeholder="Project Description"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="inputStandard">Standard</label>
+                <select id="inputStandard" name="inputStandard" class="form-control custom-select" required>
+                  <option selected="" value="">Select one</option>
+                  <option id="ISO 6976-2016" value="ISO 6976-2016">ISO 6976-2016</option>
+                  <option id="AGA-NX-19" value="AGA-NX-19">AGA-NX-19</option>
+                  <option id="AGA 8-DCM" value="AGA 8-DCM">AGA 8-DCM</option>
+                  <option id="AGA 8-GCM" value="AGA 8-GCM">AGA 8-GCM</option>
+                  <option id="AGA 8 (2005) - ISO 20765-1" value="AGA 8 (2005) - ISO 20765-1">AGA 8 (2005) - ISO 20765-1
+                  </option>
+                  <option id="AGA 3" value="AGA 3">AGA 3</option>
+                  <option id="AGA 7" value="AGA 7">AGA 7</option>
+                  <option id="AGA 10" value="AGA 10">AGA 10</option>
+                  <option id="GERG 2004" value="GERG 2004">GERG 2004</option>
+                  <option id="GERG 2008 - ISO 20765-2/3" value="GERG 2008 - ISO 20765-2/3">GERG 2008 - ISO 20765-2/3
+                  </option>
+                </select>
+              </div>
+
+            </div>
+            <!-- /.card-body -->
+            <!-- /.card -->
+
+          </div>
+
+          <div class="row">
+            <div class="col-12">
+              <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+              <input type="submit" value="Create New Project" class="btn btn-success float-right">
+            </div>
+          </div>
+        </form>
+
+      </section>
+      <!-- /.content -->
+    </div>
+
+  </div>
+
+</section>
+<!-- /.content -->
+
+{% endblock %}

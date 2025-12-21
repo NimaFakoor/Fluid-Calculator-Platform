@@ -1,0 +1,2630 @@
+{% extends "layout.html" %}
+
+{% block head %}
+
+{% endblock %}
+
+{% block content %}
+
+<!-- Main content -->
+<section class="content">
+
+    <div class="container-fluid">
+        <!-- Main content -->
+
+        {% if standard == 'ISO 6976-2016' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} KPA</td>
+                            </tr>
+                            <tr>
+                                <td>Combustion temperature</td>
+                                <td>{{ components["t1"] }}</td>
+                            </tr>
+                            <tr>
+                                <td>Metering temperature</td>
+                                <td>{{ components["t2"] }}</td>
+                            </tr>
+                            <tr>
+                                <td>methane</td>
+                                <td>{{ components["methane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>ethane</td>
+                                <td>{{ components["ethane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>propane</td>
+                                <td>{{ components["propane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-butane</td>
+                                <td>{{ components["n-butane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-pentane</td>
+                                <td>{{ components["n-pentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>2-methylbutane</td>
+                                <td>{{ components["2-methylbutane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-hexane</td>
+                                <td>{{ components["n-hexane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>2-methylpentane</td>
+                                <td>{{ components["2-methylpentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-heptane</td>
+                                <td>{{ components["n-heptane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-octane</td>
+                                <td>{{ components["n-octane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-nonane</td>
+                                <td>{{ components["n-nonane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-decane</td>
+                                <td>{{ components["n-decane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen</td>
+                                <td>{{ components["hydrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>water</td>
+                                <td>{{ components["water"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen sulfide</td>
+                                <td>{{ components["hydrogen sulfide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon monoxide</td>
+                                <td>{{ components["carbon monoxide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>helium</td>
+                                <td>{{ components["helium"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>argon</td>
+                                <td>{{ components["argon"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>oxygen</td>
+                                <td>{{ components["oxygen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Compression factor</td>
+                                <td>Z</td>
+                                <td>{{ data["compression_factor"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Gross calorific value on a molar basis</td>
+                                <td>(Hc)G(t1)</td>
+                                <td>{{ data["gross_calorific_value_molar_basis"] }}</td>
+                                <td>kJ/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Net calorific value on a molar basis</td>
+                                <td>(Hc)N(t1)</td>
+                                <td>{{ data["net_calorific_value_molar_basis"] }}</td>
+                                <td>kJ/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Gross calorific value on a mass basis</td>
+                                <td>(Hm)G(t1)</td>
+                                <td>{{ data["gross_calorific_value_mass_basis"] }}</td>
+                                <td>MJ/kg</td>
+                            </tr>
+                            <tr>
+                                <td>Net calorific value on a mass basis</td>
+                                <td>(Hm)N(t1)</td>
+                                <td>{{ data["net_calorific_value_mass_basis"] }}</td>
+                                <td>MJ/kg</td>
+                            </tr>
+                            <tr>
+                                <td>Ideal-gas net calorific value on a volume basis</td>
+                                <td>(Hv)⁰N(t1;t2,p2)</td>
+                                <td>{{ data["ideal_gas_net_calorific_value_volume_basis"] }}</td>
+                                <td>MJ/m³</td>
+                            </tr>
+                            <tr>
+                                <td>Real-gas gross calorific value on a volume basis</td>
+                                <td>(Hv)G(t1;t2,p2)</td>
+                                <td>{{ data["real_gas_gross_calorific_value_volume_basis"] }}</td>
+                                <td>MJ/m³</td>
+                            </tr>
+                            <!-- <tr>
+                                <td>Ideal-gas gross calorific value on a volume basis</td>
+                                <td>{{ data["ideal_gas_gross_calorific_value_volume_basis"] }}</td>
+                            </tr> -->
+                            <tr>
+                                <td>Ideal-gas gross Wobbe index</td>
+                                <td>W⁰G(t1;t2,p2)</td>
+                                <td>{{ data["ideal_gas_gross_Wobbe_index"] }}</td>
+                                <td>MJ/m³</td>
+                            </tr>
+                            <!-- <tr>
+                                <td>Real-gas relative density</td>
+                                <td>{{ data["real_gas_relative_density"] }}</td>
+                            </tr> -->
+                            <tr>
+                                <td>Real-gas gross Wobbe index</td>
+                                <td>WG(t1;t2,p2)</td>
+                                <td>{{ data["real_gas_gross_Wobbe_index"] }}</td>
+                                <td>MJ/m³</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+                            <p class="lead">References:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                ISO 6976 (2016) Natural gas
+                            </p>
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% elif standard == 'AGA 8-DCM' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} KPA</td>
+                            </tr>
+                            <tr>
+                                <td>temperature</td>
+                                <td>{{ components["temperature"] }}</td>
+                            <tr>
+                                <td>methane</td>
+                                <td>{{ components["methane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>ethane</td>
+                                <td>{{ components["ethane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>propane</td>
+                                <td>{{ components["propane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-butane</td>
+                                <td>{{ components["n-butane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-pentane</td>
+                                <td>{{ components["n-pentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isobutane</td>
+                                <td>{{ components["2-methylbutane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-hexane</td>
+                                <td>{{ components["n-hexane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isopentane</td>
+                                <td>{{ components["2-methylpentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-heptane</td>
+                                <td>{{ components["n-heptane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-octane</td>
+                                <td>{{ components["n-octane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-nonane</td>
+                                <td>{{ components["n-nonane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-decane</td>
+                                <td>{{ components["n-decane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen</td>
+                                <td>{{ components["hydrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>water</td>
+                                <td>{{ components["water"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen sulfide</td>
+                                <td>{{ components["hydrogen sulfide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon monoxide</td>
+                                <td>{{ components["carbon monoxide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>helium</td>
+                                <td>{{ components["helium"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>argon</td>
+                                <td>{{ components["argon"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>oxygen</td>
+                                <td>{{ components["oxygen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Conversion factor</td>
+                                <td>Cv</td>
+                                <td>{{ data["Cv"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility Factor</td>
+                                <td>Z</td>
+                                <td>{{ data["Z (PropertiesDetail)"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Super Compressibility Factor</td>
+                                <td>F pv</td>
+                                <td>{{ data["Fpv"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Molar Mass</td>
+                                <td>ρ</td>
+                                <td>{{ data["Molar Mass (MM) [g/mol]"] }}</td>
+                                <td>g/mol</td>
+                            </tr>
+
+                            <tr>
+                                <td>Mass Density</td>
+                                <td>ρm</td>
+                                <td>{{ data["ρ (Mass Density) [g/l]"] }}</td>
+                                <td>g/l</td>
+                            </tr>
+
+                            <tr>
+                                <td>Relative density</td>
+                                <td>SGb</td>
+                                <td>{{ data["sGb"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Isentropic exponent</td>
+                                <td>κ</td>
+                                <td>{{ data["Isentropic exponent"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Enthalpy</td>
+                                <td>h</td>
+                                <td>{{ data["Enthalpy [J/mol]"] }}</td>
+                                <td>J/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Entropy</td>
+                                <td>s</td>
+                                <td>{{ data["Entropy [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+
+                            <tr>
+                                <td>Energy</td>
+                                <td>u</td>
+                                <td>{{ data["Energy [J/mol]"] }}</td>
+                                <td>J/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Isochoric heat capacity</td>
+                                <td>Cv</td>
+                                <td>{{ data["Isochoric heat capacity [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+                            <tr>
+                                <td>Isobaric heat capacity</td>
+                                <td>Cp</td>
+                                <td>{{ data["Isobaric heat capacity [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+                            <tr>
+                                <td>Speed of sound</td>
+                                <td>SOS</td>
+                                <td>{{ data["Speed of sound [m/s]"] }}</td>
+                                <td>m/s</td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility factor of air</td>
+                                <td>Z air</td>
+                                <td>{{ data["z_air"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>density of air</td>
+                                <td>ρ air</td>
+                                <td>{{ data["rho_air"] }}</td>
+                                <td>g/mol</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% elif standard == 'AGA 8-GCM' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} KPA</td>
+                            </tr>
+                            <tr>
+                                <td>temperature</td>
+                                <td>{{ components["temperature"] }}</td>
+                            <tr>
+                                <td>Relative density</td>
+                                <td>{{ components["gr"] }}</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Conversion factor</td>
+                                <td>Cv</td>
+                                <td>{{ data["Cv"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Compressibility Factor</td>
+                                <td>Z</td>
+                                <td>{{ data["Z"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Super Compressibility Factor</td>
+                                <td>F pv</td>
+                                <td>{{ data["Fpv"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Mass density</td>
+                                <td>ρm</td>
+                                <td>{{ data["Dm"] }}</td>
+                                <td>Kg/m^3</td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility factor of air</td>
+                                <td>Z air</td>
+                                <td>{{ data["z_air"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>density of air</td>
+                                <td>ρ air</td>
+                                <td>{{ data["rho_air"] }}</td>
+                                <td>Kg/m^3</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% elif standard == 'AGA 3' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} Pa</td>
+                            </tr>
+                            <tr>
+                                <td>temperature</td>
+                                <td>{{ components["temperature"] }} K</td>
+                            </tr>
+                            <tr>
+                                <td>base pressure</td>
+                                <td>{{ components["pressureb"] }} Pa</td>
+                            </tr>
+                            <tr>
+                                <td>base temperature</td>
+                                <td>{{ components["temperatureb"] }} K</td>
+                            </tr>
+                            <tr>
+                                <td>orifice differential pressure</td>
+                                <td>{{ components["dP"] }} mbar</td>
+                            </tr>
+                            <tr>
+                                <td>measured/reference orifice diameter</td>
+                                <td>{{ components["d_orifice"] }} mm</td>
+                            </tr>
+                            <tr>
+                                <td>measured/reference meter pipe internal diameter</td>
+                                <td>{{ components["D_pipe"] }} mm</td>
+                            </tr>
+                            <tr>
+                                <td>thermal expansion coefficient of pipe</td>
+                                <td>{{ components["alpha_pipe"] }} m/m°C</td>
+                            </tr>
+                            <tr>
+                                <td>thermal expansion coeffecient of orifice</td>
+                                <td>{{ components["alpha_orifice"] }} m/m°C</td>
+                            </tr>
+                            <tr>
+                                <td>tap location</td>
+                                <td>{{ components["location"] }}</td>
+                            </tr>
+                            <tr>
+                                <td>methane</td>
+                                <td>{{ components["methane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>ethane</td>
+                                <td>{{ components["ethane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>propane</td>
+                                <td>{{ components["propane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-butane</td>
+                                <td>{{ components["n-butane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-pentane</td>
+                                <td>{{ components["n-pentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isobutane</td>
+                                <td>{{ components["2-methylbutane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-hexane</td>
+                                <td>{{ components["n-hexane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isopentane</td>
+                                <td>{{ components["2-methylpentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-heptane</td>
+                                <td>{{ components["n-heptane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-octane</td>
+                                <td>{{ components["n-octane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-nonane</td>
+                                <td>{{ components["n-nonane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-decane</td>
+                                <td>{{ components["n-decane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen</td>
+                                <td>{{ components["hydrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>water</td>
+                                <td>{{ components["water"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen sulfide</td>
+                                <td>{{ components["hydrogen sulfide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon monoxide</td>
+                                <td>{{ components["carbon monoxide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>helium</td>
+                                <td>{{ components["helium"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>argon</td>
+                                <td>{{ components["argon"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>oxygen</td>
+                                <td>{{ components["oxygen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <td>mass flow rate</td>
+                            <td>q_m</td>
+                            <td>{{ data["q_m"][0] }}</td>
+                            <td>{{ data["q_m"][1] }}</td>
+                            </tr>
+                            <tr>
+                                <td>volume flow rate at flowing conditions</td>
+                                <td>q_v</td>
+                                <td>{{ data["q_v"][0] }}</td>
+                                <td>{{ data["q_v"][1] }}</td>
+                            </tr>
+                            <tr>
+                                <td>volume flow rate at base conditions</td>
+                                <td>q_b</td>
+                                <td>{{ data["q_b"][0] }}</td>
+                                <td>{{ data["q_b"][1] }}</td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility factor</td>
+                                <td>Z</td>
+                                <td>{{ data["Z"] }}</td>
+                                <td></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% elif standard == 'GERG 2008 - ISO 20765-2/3' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} KPA</td>
+                            </tr>
+                            <tr>
+                                <td>temperature</td>
+                                <td>{{ components["temperature"] }}</td>
+                            <tr>
+                                <td>methane</td>
+                                <td>{{ components["methane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>ethane</td>
+                                <td>{{ components["ethane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>propane</td>
+                                <td>{{ components["propane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-butane</td>
+                                <td>{{ components["n-butane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-pentane</td>
+                                <td>{{ components["n-pentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isobutane</td>
+                                <td>{{ components["2-methylbutane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-hexane</td>
+                                <td>{{ components["n-hexane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isopentane</td>
+                                <td>{{ components["2-methylpentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-heptane</td>
+                                <td>{{ components["n-heptane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-octane</td>
+                                <td>{{ components["n-octane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-nonane</td>
+                                <td>{{ components["n-nonane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-decane</td>
+                                <td>{{ components["n-decane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen</td>
+                                <td>{{ components["hydrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>water</td>
+                                <td>{{ components["water"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen sulfide</td>
+                                <td>{{ components["hydrogen sulfide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon monoxide</td>
+                                <td>{{ components["carbon monoxide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>helium</td>
+                                <td>{{ components["helium"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>argon</td>
+                                <td>{{ components["argon"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>oxygen</td>
+                                <td>{{ components["oxygen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Conversion factor</td>
+                                <td>Cv</td>
+                                <td>{{ data["Cv"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility Factor</td>
+                                <td>Z</td>
+                                <td>{{ data["z"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Super Compressibility Factor</td>
+                                <td>F pv</td>
+                                <td>{{ data["Fpv"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Molar Mass</td>
+                                <td>ρ</td>
+                                <td>{{ data["Molar mass [g/mol]"] }}</td>
+                                <td>g/mol</td>
+                            </tr>
+
+                            <tr>
+                                <td>Mass Density</td>
+                                <td>ρm</td>
+                                <td>{{ data["ρ (Mass Density) [g/l]"] }}</td>
+                                <td>g/l</td>
+                            </tr>
+
+                            <tr>
+                                <td>Relative density</td>
+                                <td>SGb</td>
+                                <td>{{ data["sGb"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Isentropic exponent</td>
+                                <td>κ</td>
+                                <td>{{ data["Isentropic exponent"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Enthalpy</td>
+                                <td>h</td>
+                                <td>{{ data["Enthalpy [J/mol]"] }}</td>
+                                <td>J/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Entropy</td>
+                                <td>s</td>
+                                <td>{{ data["Entropy [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+
+                            <tr>
+                                <td>Energy</td>
+                                <td>u</td>
+                                <td>{{ data["Energy [J/mol]"] }}</td>
+                                <td>J/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Isochoric heat capacity</td>
+                                <td>Cv</td>
+                                <td>{{ data["Isochoric heat capacity [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+                            <tr>
+                                <td>Isobaric heat capacity</td>
+                                <td>Cp</td>
+                                <td>{{ data["Isobaric heat capacity [J/(mol-K)]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+                            <tr>
+                                <td>Speed of sound</td>
+                                <td>SOS</td>
+                                <td>{{ data["Speed of sound [m/s]"] }}</td>
+                                <td>m/s</td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility factor of air</td>
+                                <td>Z air</td>
+                                <td>{{ data["z_air"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>density of air</td>
+                                <td>ρ air</td>
+                                <td>{{ data["rho_air"] }}</td>
+                                <td>g/mol</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% elif standard == 'GERG 2004' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} KPA</td>
+                            </tr>
+                            <tr>
+                                <td>temperature</td>
+                                <td>{{ components["temperature"] }}</td>
+                            <tr>
+                                <td>methane</td>
+                                <td>{{ components["methane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>ethane</td>
+                                <td>{{ components["ethane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>propane</td>
+                                <td>{{ components["propane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-butane</td>
+                                <td>{{ components["n-butane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-pentane</td>
+                                <td>{{ components["n-pentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isobutane</td>
+                                <td>{{ components["2-methylbutane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-hexane</td>
+                                <td>{{ components["n-hexane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isopentane</td>
+                                <td>{{ components["2-methylpentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-heptane</td>
+                                <td>{{ components["n-heptane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-octane</td>
+                                <td>{{ components["n-octane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen</td>
+                                <td>{{ components["hydrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>water</td>
+                                <td>{{ components["water"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon monoxide</td>
+                                <td>{{ components["carbon monoxide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>helium</td>
+                                <td>{{ components["helium"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>argon</td>
+                                <td>{{ components["argon"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>oxygen</td>
+                                <td>{{ components["oxygen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Conversion factor</td>
+                                <td>Cv</td>
+                                <td>{{ data["Cv"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility Factor</td>
+                                <td>Z</td>
+                                <td>{{ data["z"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Super Compressibility Factor</td>
+                                <td>F pv</td>
+                                <td>{{ data["Fpv"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Molar Mass</td>
+                                <td>ρ</td>
+                                <td>{{ data["Molar mass [g/mol]"] }}</td>
+                                <td>g/mol</td>
+                            </tr>
+
+                            <tr>
+                                <td>Mass Density</td>
+                                <td>ρm</td>
+                                <td>{{ data["ρ (Mass Density) [g/l]"] }}</td>
+                                <td>g/l</td>
+                            </tr>
+
+                            <tr>
+                                <td>Relative density</td>
+                                <td>SGb</td>
+                                <td>{{ data["sGb"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Isentropic exponent</td>
+                                <td>κ</td>
+                                <td>{{ data["Isentropic exponent"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Enthalpy</td>
+                                <td>h</td>
+                                <td>{{ data["Enthalpy [J/mol]"] }}</td>
+                                <td>J/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Entropy</td>
+                                <td>s</td>
+                                <td>{{ data["Entropy [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+
+                            <tr>
+                                <td>Energy</td>
+                                <td>u</td>
+                                <td>{{ data["Energy [J/mol]"] }}</td>
+                                <td>J/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Isochoric heat capacity</td>
+                                <td>Cv</td>
+                                <td>{{ data["Isochoric heat capacity [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+                            <tr>
+                                <td>Isobaric heat capacity</td>
+                                <td>Cp</td>
+                                <td>{{ data["Isobaric heat capacity [J/(mol-K)]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+                            <tr>
+                                <td>Speed of sound</td>
+                                <td>SOS</td>
+                                <td>{{ data["Speed of sound [m/s]"] }}</td>
+                                <td>m/s</td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility factor of air</td>
+                                <td>Z air</td>
+                                <td>{{ data["z_air"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>density of air</td>
+                                <td>ρ air</td>
+                                <td>{{ data["rho_air"] }}</td>
+                                <td>g/mol</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% elif standard == 'AGA 7' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} KPA</td>
+                            </tr>
+                            <tr>
+                                <td>temperature</td>
+                                <td>{{ components["temperature"] }}</td>
+                            <tr>
+                            <tr>
+                                <td>Flow rate at Flowing Conditions</td>
+                                <td>{{ components["UVOL"] }}</td>
+                            <tr>
+                                <td>methane</td>
+                                <td>{{ components["methane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>ethane</td>
+                                <td>{{ components["ethane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>propane</td>
+                                <td>{{ components["propane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-butane</td>
+                                <td>{{ components["n-butane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-pentane</td>
+                                <td>{{ components["n-pentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isobutane</td>
+                                <td>{{ components["2-methylbutane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-hexane</td>
+                                <td>{{ components["n-hexane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isopentane</td>
+                                <td>{{ components["2-methylpentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-heptane</td>
+                                <td>{{ components["n-heptane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-octane</td>
+                                <td>{{ components["n-octane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-nonane</td>
+                                <td>{{ components["n-nonane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-decane</td>
+                                <td>{{ components["n-decane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen</td>
+                                <td>{{ components["hydrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>water</td>
+                                <td>{{ components["water"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen sulfide</td>
+                                <td>{{ components["hydrogen sulfide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon monoxide</td>
+                                <td>{{ components["carbon monoxide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>helium</td>
+                                <td>{{ components["helium"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>argon</td>
+                                <td>{{ components["argon"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>oxygen</td>
+                                <td>{{ components["oxygen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Flow rate at Base Conditions</td>
+                                <td></td>
+                                <td>{{ data["CVOL"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Mass Flow Rate</td>
+                                <td></td>
+                                <td>{{ data["MassFlowRate"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Compressibility Factor</td>
+                                <td>Z</td>
+                                <td>{{ data["z"] }}</td>
+                                <td></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% elif standard == 'AGA 8 (2005) - ISO 20765-1' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} KPA</td>
+                            </tr>
+                            <tr>
+                                <td>temperature</td>
+                                <td>{{ components["temperature"] }}</td>
+                            <tr>
+                                <td>methane</td>
+                                <td>{{ components["methane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>ethane</td>
+                                <td>{{ components["ethane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>propane</td>
+                                <td>{{ components["propane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-butane</td>
+                                <td>{{ components["n-butane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-pentane</td>
+                                <td>{{ components["n-pentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isobutane</td>
+                                <td>{{ components["2-methylbutane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-hexane</td>
+                                <td>{{ components["n-hexane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isopentane</td>
+                                <td>{{ components["2-methylpentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-heptane</td>
+                                <td>{{ components["n-heptane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-octane</td>
+                                <td>{{ components["n-octane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-nonane</td>
+                                <td>{{ components["n-nonane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-decane</td>
+                                <td>{{ components["n-decane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen</td>
+                                <td>{{ components["hydrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>water</td>
+                                <td>{{ components["water"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen sulfide</td>
+                                <td>{{ components["hydrogen sulfide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon monoxide</td>
+                                <td>{{ components["carbon monoxide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>helium</td>
+                                <td>{{ components["helium"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>argon</td>
+                                <td>{{ components["argon"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>oxygen</td>
+                                <td>{{ components["oxygen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Conversion factor</td>
+                                <td>Cv</td>
+                                <td>{{ data["Cv"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility Factor</td>
+                                <td>Z</td>
+                                <td>{{ data["Z (PropertiesDetail)"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Super Compressibility Factor</td>
+                                <td>F pv</td>
+                                <td>{{ data["Fpv"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Molar Mass</td>
+                                <td>ρ</td>
+                                <td>{{ data["Molar Mass (MM) [g/mol]"] }}</td>
+                                <td>g/mol</td>
+                            </tr>
+
+                            <tr>
+                                <td>Mass Density</td>
+                                <td>ρm</td>
+                                <td>{{ data["ρ (Mass Density) [g/l]"] }}</td>
+                                <td>g/l</td>
+                            </tr>
+
+                            <tr>
+                                <td>Relative density</td>
+                                <td>SGb</td>
+                                <td>{{ data["sGb"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Isentropic exponent</td>
+                                <td>κ</td>
+                                <td>{{ data["Isentropic exponent"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Enthalpy</td>
+                                <td>h</td>
+                                <td>{{ data["Enthalpy [J/mol]"] }}</td>
+                                <td>J/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Entropy</td>
+                                <td>s</td>
+                                <td>{{ data["Entropy [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+
+                            <tr>
+                                <td>Energy</td>
+                                <td>u</td>
+                                <td>{{ data["Energy [J/mol]"] }}</td>
+                                <td>J/mol</td>
+                            </tr>
+                            <tr>
+                                <td>Isochoric heat capacity</td>
+                                <td>Cv</td>
+                                <td>{{ data["Isochoric heat capacity [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+                            <tr>
+                                <td>Isobaric heat capacity</td>
+                                <td>Cp</td>
+                                <td>{{ data["Isobaric heat capacity [J/mol-K]"] }}</td>
+                                <td>J/mol-K</td>
+                            </tr>
+                            <tr>
+                                <td>Speed of sound</td>
+                                <td>SOS</td>
+                                <td>{{ data["Speed of sound [m/s]"] }}</td>
+                                <td>m/s</td>
+                            </tr>
+                            <tr>
+                                <td>Compressibility factor of air</td>
+                                <td>Z air</td>
+                                <td>{{ data["z_air"] }}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>density of air</td>
+                                <td>ρ air</td>
+                                <td>{{ data["rho_air"] }}</td>
+                                <td>g/mol</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% elif standard == 'AGA 10' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} KPA</td>
+                            </tr>
+                            <tr>
+                                <td>temperature</td>
+                                <td>{{ components["temperature"] }}</td>
+                            <tr>
+                            <tr>
+                                <td>Contract base Pressure</td>
+                                <td>{{ components["pressureb"] }} KPA</td>
+                            </tr>
+                            <tr>
+                                <td>Contract base temperature</td>
+                                <td>{{ components["temperatureb"] }}</td>
+                            <tr>
+                                <td>methane</td>
+                                <td>{{ components["methane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>ethane</td>
+                                <td>{{ components["ethane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>propane</td>
+                                <td>{{ components["propane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-butane</td>
+                                <td>{{ components["n-butane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-pentane</td>
+                                <td>{{ components["n-pentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isobutane</td>
+                                <td>{{ components["2-methylbutane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-hexane</td>
+                                <td>{{ components["n-hexane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>Isopentane</td>
+                                <td>{{ components["2-methylpentane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-heptane</td>
+                                <td>{{ components["n-heptane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-octane</td>
+                                <td>{{ components["n-octane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-nonane</td>
+                                <td>{{ components["n-nonane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>n-decane</td>
+                                <td>{{ components["n-decane"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen</td>
+                                <td>{{ components["hydrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>water</td>
+                                <td>{{ components["water"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>hydrogen sulfide</td>
+                                <td>{{ components["hydrogen sulfide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon monoxide</td>
+                                <td>{{ components["carbon monoxide"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>helium</td>
+                                <td>{{ components["helium"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>argon</td>
+                                <td>{{ components["argon"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>oxygen</td>
+                                <td>{{ components["oxygen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>mixture molar mass</td>
+                                <td>Mrx</td>
+                                <td>{{ data["dMrx"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>compressibility at contract base condition</td>
+                                <td>Zb</td>
+                                <td>{{ data["dZb"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>compressibility at flowing condition</td>
+                                <td>Zf</td>
+                                <td>{{ data["dZf"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>supercompressibility</td>
+                                <td>Fpv</td>
+                                <td>{{ data["dFpv"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>molar density at contract base conditions</td>
+                                <td>Db</td>
+                                <td>{{ data["dDb"] }}</td>
+                                <td>moles/dm3</td>
+                            </tr>
+
+                            <tr>
+                                <td>molar density at flowing conditions</td>
+                                <td>Df</td>
+                                <td>{{ data["dDf"] }}</td>
+                                <td>moles/dm3</td>
+                            </tr>
+
+                            <tr>
+                                <td>mass density at contract base conditions</td>
+                                <td>Rhob</td>
+                                <td>{{ data["dRhob"] }}</td>
+                                <td>kg/m3</td>
+                            </tr>
+
+                            <tr>
+                                <td>mass density at flowing conditions</td>
+                                <td>Rhof</td>
+                                <td>{{ data["dRhof"] }}</td>
+                                <td>kg/m3</td>
+                            </tr>
+
+                            <tr>
+                                <td>ideal gas relative density</td>
+                                <td>RD_Ideal</td>
+                                <td>{{ data["dRD_Ideal"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>real gas relative density</td>
+                                <td>RD_Real</td>
+                                <td>{{ data["dRD_Real"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>ideal gas specific enthalpy</td>
+                                <td>Ho</td>
+                                <td>{{ data["dHo"] }}</td>
+                                <td>J/kg</td>
+                            </tr>
+
+                            <tr>
+                                <td>real gas specific enthalpy</td>
+                                <td>H</td>
+                                <td>{{ data["dH"] }}</td>
+                                <td>J/kg</td>
+                            </tr>
+
+                            <tr>
+                                <td>real gas specific entropy</td>
+                                <td>S</td>
+                                <td>{{ data["dS"] }}</td>
+                                <td>J/kg-mol.K</td>
+                            </tr>
+
+
+                            <tr>
+                                <td>ideal gas constant pressure heat capacity</td>
+                                <td>Cpi</td>
+                                <td>{{ data["dCpi"] }}</td>
+                                <td>J/kg-mol.K</td>
+                            </tr>
+
+                            <tr>
+                                <td>real gas constant pressure heat capacity</td>
+                                <td>Cp</td>
+                                <td>{{ data["dCp"] }}</td>
+                                <td>J/kg-mol.K</td>
+                            </tr>
+
+                            <tr>
+                                <td>real gas constant volume heat capacity</td>
+                                <td>Cv</td>
+                                <td>{{ data["dCv"] }}</td>
+                                <td>J/kg-mol.K</td>
+                            </tr>
+
+                            <tr>
+                                <td>ratio of specific heats</td>
+                                <td>k</td>
+                                <td>{{ data["dk"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>isentropic exponent</td>
+                                <td>Kappa</td>
+                                <td>{{ data["dKappa"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>speed of sound</td>
+                                <td>SOS</td>
+                                <td>{{ data["dSOS"] }}</td>
+                                <td>m/s</td>
+                            </tr>
+
+                            <tr>
+                                <td>Critical Flow</td>
+                                <td>C*</td>
+                                <td>{{ data["dCstar"] }}</td>
+                                <td></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% elif standard == 'AGA-NX-19' %}
+
+        <div class="invoice p-3 mb-3">
+            <!-- title row -->
+            <div class="row">
+                <div class="col-12">
+                    <h4>Fluid Dynamics Calculator Platform
+                        <small class="float-right">Date: {{ project.date }}</small>
+                    </h4>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- info row -->
+            <div class="row invoice-info">
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>Standard</strong><br>
+                        {{ project.standard }}<br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <address>
+                        <strong>{{ project.name }}</strong><br>
+                    </address>
+                </div>
+                <!-- /.col -->
+                <div class="col-sm-4 invoice-col">
+                    <b>{{ project.uid }}</b><br>
+                    <b>User ID:</b> {{ project.user_id }}<br>
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- Table row -->
+            <div class="row">
+                <div class="col-4 table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>absolute pressure</td>
+                                <td>{{ components["pressure"] }} psi</td>
+                            </tr>
+                            <tr>
+                                <td>temperature</td>
+                                <td>{{ components["temperature"] }} °F</td>
+                            </tr>
+                            <tr>
+                                <td>base Pressure</td>
+                                <td>{{ components["pressureb"] }} psi</td>
+                            </tr>
+                            <tr>
+                                <td>base temperature</td>
+                                <td>{{ components["temperatureb"] }} °F</td>
+                            </tr>
+                            <tr>
+                                <td>specific gravity</td>
+                                <td>{{ components["specific_gravity"] }}</td>
+                            </tr>
+                            <tr>
+                                <td>nitrogen</td>
+                                <td>{{ components["nitrogen"] }} %</td>
+                            </tr>
+                            <tr>
+                                <td>carbon dioxide</td>
+                                <td>{{ components["carbon dioxide"] }} %</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-8 table-responsive" style=" border-left: 2px solid #dee2e6;">
+                    <table class="table table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th>Calculation</th>
+                                <th>Symbol</th>
+                                <th>Result</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Supercompressibility</td>
+                                <td>Fpv</td>
+                                <td>{{ data["Fpv (Supercompressibility)"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Base Compressibility</td>
+                                <td>Zb</td>
+                                <td>{{ data["Zb (Base Compressibility)"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Compressibility</td>
+                                <td>Z</td>
+                                <td>{{ data["Z (Compressibility)"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Volume Conversion Factor</td>
+                                <td>CV</td>
+                                <td>{{ data["CV (Volume Conversion Factor)"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Air Density</td>
+                                <td></td>
+                                <td>{{ data["Air Density"] }}</td>
+                                <td>kg/m3</td>
+                            </tr>
+
+                            <tr>
+                                <td>Air Compressibility</td>
+                                <td></td>
+                                <td>{{ data["Air Compressibility (Z_air)"] }}</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Gas Density</td>
+                                <td></td>
+                                <td>{{ data["Gas Density"] }}</td>
+                                <td>kg/m3</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+                        <div class="col-6">
+                            <p class="lead">Description:</p>
+                            <p class="text-muted well well-sm shadow-none" style="margin-top: 10px;">
+                                {{ project.description }}
+                            </p>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+
+            <!-- this row will not appear when printing -->
+            <div class="row no-print">
+                <div class="col-12">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary float-right">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-primary float-right"
+                        style="margin-right: 5px;">Back</button>
+                    <button type="button" onclick="window.print();" class="btn btn-success float-right"
+                        style="margin-right: 5px;">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                    <button class="btn btn-success float-right" style="margin-right: 5px;"
+                        onclick="exportTableToCSV('myTable', '{{ project.name }} ({{ project.standard }}) {{ project.date }}.csv')">Export
+                        to CSV</button>
+                </div>
+            </div>
+        </div>
+
+        {% endif %}
+
+    </div><!-- /.container-fluid -->
+
+</section>
+<!-- /.content -->
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+    function exportTableToCSV(tableId, filename = 'data.csv') {
+        const table = document.getElementById(tableId);
+        if (!table) {
+            console.error('Table not found with ID:', tableId);
+            return;
+        }
+
+        let csv = [];
+        const rows = table.querySelectorAll('tr');
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = [];
+            const cols = rows[i].querySelectorAll('td, th'); // Get both data and header cells
+
+            for (let j = 0; j < cols.length; j++) {
+                let cellText = cols[j].innerText.trim();
+                // Handle commas and double quotes within cell content for proper CSV formatting
+                if (cellText.includes(',') || cellText.includes('"') || cellText.includes('\n')) {
+                    cellText = '"' + cellText.replace(/"/g, '""') + '"';
+                }
+                row.push(cellText);
+            }
+            csv.push(row.join(','));
+        }
+
+        const csvContent = csv.join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+
+        // Create a temporary link element to trigger download
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+{% endblock %}

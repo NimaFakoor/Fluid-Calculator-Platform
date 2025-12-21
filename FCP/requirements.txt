@@ -1,0 +1,7 @@
+Flask
+Flask-SQLAlchemy
+itsdangerous
+Jinja2
+Werkzeug
+pandas
+numpy
